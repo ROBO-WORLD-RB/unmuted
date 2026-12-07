@@ -45,6 +45,7 @@ export const rsvpSchema = z.object({
     .trim()
     .transform((v) => v.replace(/[\s\-().]/g, ""))
     .pipe(z.string().regex(/^\+?\d{7,15}$/, "Enter a valid phone number, e.g. 0244000000 or +233244000000.")),
+  expectations: optional(1000),
 });
 
 export const volunteerSchema = z.object({

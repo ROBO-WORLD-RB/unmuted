@@ -68,7 +68,7 @@ async function handle<S extends z.ZodType>(
 }
 
 export const submitRsvp = (_prev: FormState, fd: FormData) =>
-  handle(rsvpSchema, fd, "rsvps", (d) => ({ fullName: d.fullName, phone: d.phone }), "You're in! We'll be in touch.");
+  handle(rsvpSchema, fd, "rsvps", (d) => ({ fullName: d.fullName, phone: d.phone, ...(d.expectations ? { expectations: d.expectations } : {}) }), "You're in! We'll be in touch.");
 
 export const submitVolunteer = (_prev: FormState, fd: FormData) =>
   handle(

@@ -6,7 +6,7 @@ import { X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import EventPoster from "@/components/ui/EventPoster";
 import { submitRsvp } from "@/lib/actions/public-forms";
-import { TextInput, useServerForm } from "./ui";
+import { TextArea, TextInput, useServerForm } from "./ui";
 
 const DONE_KEY = "unmuted-rsvp-done";
 const SKIP_KEY = "unmuted-rsvp-skipped";
@@ -94,6 +94,7 @@ export default function RsvpModal({ flyer, title }: { flyer: string | null; titl
               <form ref={formRef} onSubmit={onSubmit} className="flex flex-col gap-4" aria-busy={pending}>
                 <TextInput name="fullName" label="Name" state={state} required autoComplete="name" />
                 <TextInput name="phone" label="Phone number" state={state} required type="tel" inputMode="tel" autoComplete="tel" />
+                <TextArea name="expectations" label="Your expectations" state={state} rows={3} hint="What do you hope to experience at the Unmuted Experience?" />
                 <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
                   <label>Leave this field empty<input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" /></label>
                 </div>

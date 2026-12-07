@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { submitRsvp } from "@/lib/actions/public-forms";
 import type { Edition } from "@/lib/types";
-import { TextInput, useServerForm } from "./ui";
+import { TextArea, TextInput, useServerForm } from "./ui";
 
 /** Name + phone only. Saves to the same RSVP list as the welcome pop-up. */
 export default function RegistrationForm({ edition }: { edition: Edition }) {
@@ -15,6 +15,7 @@ export default function RegistrationForm({ edition }: { edition: Edition }) {
         <TextInput name="fullName" label="Name" state={state} required autoComplete="name" />
         <TextInput name="phone" label="Phone number" type="tel" state={state} required autoComplete="tel" inputMode="tel" />
       </div>
+      <TextArea name="expectations" label="Your expectations" state={state} rows={3} hint="What do you hope to experience at the Unmuted Experience?" />
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>Leave this field empty<input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" /></label>
       </div>

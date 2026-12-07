@@ -8,11 +8,13 @@ service cloud.firestore {
 
     // Public may only CREATE a well-formed RSVP. Only admins may read.
     match /rsvps/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['fullName', 'phone', 'createdAt'])
+      allow create: if request.resource.data.keys().hasOnly(['fullName', 'phone', 'expectations', 'createdAt'])
         && request.resource.data.fullName is string
         && request.resource.data.fullName.size() >= 2 && request.resource.data.fullName.size() <= 120
         && request.resource.data.phone is string
         && request.resource.data.phone.matches('^\\+?[0-9]{7,15}$')
+        && (!('expectations' in request.resource.data)
+            || (request.resource.data.expectations is string && request.resource.data.expectations.size() <= 1000))
         && request.resource.data.createdAt == request.time;
       allow read: if isAdmin();
       allow update, delete: if false;

@@ -5,7 +5,7 @@ import { collection, getDocs, getFirestore, orderBy, query } from "firebase/fire
 import { useEffect, useState } from "react";
 import { getFirebaseApp } from "@/lib/firebase/app";
 
-interface Row { name: string; phone: string; at: Date | null }
+interface Row { name: string; phone: string; expectations: string; at: Date | null }
 
 const cell = (v: string) => `"${(/^[=+\-@\t\r]/.test(v) && !/^\+\d+$/.test(v) ? `'${v}` : v).replace(/"/g, '""')}"`;
 
@@ -30,7 +30,7 @@ export default function RsvpAdmin() {
           const v = d.data();
           if (seen.has(v.phone)) return;
           seen.add(v.phone);
-          list.push({ name: v.fullName, phone: v.phone, at: v.createdAt?.toDate?.() ?? null });
+          list.push({ name: v.fullName, phone: v.phone, expectations: v.expectations ?? "", at: v.createdAt?.toDate?.() ?? null });
         });
         setRows(list);
       })
@@ -65,7 +65,7 @@ export default function RsvpAdmin() {
   }
 
   const exportCsv = () => {
-    const csv = ["Name,Phone,RSVP", ...(rows ?? []).map((r) => [cell(r.name), cell(r.phone), cell(r.at?.toISOString() ?? "")].join(","))].join("\r\n");
+    const csv = ["Name,Phone,Expectations,RSVP", ...(rows ?? []).map((r) => [cell(r.name), cell(r.phone), cell(r.expectations), cell(r.at?.toISOString() ?? "")].join(","))].join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([`﻿${csv}`], { type: "text/csv" }));
     a.download = "unmuted-rsvps.csv";
@@ -84,12 +84,12 @@ export default function RsvpAdmin() {
       {error ? <p role="alert" className="mt-6 text-red-300">{error}</p> : null}
       {rows ? (
         <table className="mt-6 w-full text-left text-sm">
-          <thead className="text-xs uppercase text-mute"><tr><th className="py-2">Name</th><th>Phone</th><th>Date</th></tr></thead>
+          <thead className="text-xs uppercase text-mute"><tr><th className="py-2">Name</th><th>Phone</th><th>Expectations</th><th>Date</th></tr></thead>
           <tbody className="divide-y divide-white/10">
             {rows.map((r) => (
-              <tr key={r.phone}><td className="py-2">{r.name}</td><td><a href={`tel:${r.phone}`} className="hover:underline">{r.phone}</a></td><td>{r.at?.toLocaleString("en-GB", { timeZone: "Africa/Accra", dateStyle: "medium", timeStyle: "short" })}</td></tr>
+              <tr key={r.phone}><td className="py-2">{r.name}</td><td><a href={`tel:${r.phone}`} className="hover:underline">{r.phone}</a></td><td className="max-w-xs whitespace-pre-wrap break-words py-2">{r.expectations}</td><td>{r.at?.toLocaleString("en-GB", { timeZone: "Africa/Accra", dateStyle: "medium", timeStyle: "short" })}</td></tr>
             ))}
-            {rows.length === 0 ? <tr><td className="py-4" colSpan={3}>No RSVPs yet.</td></tr> : null}
+            {rows.length === 0 ? <tr><td className="py-4" colSpan={4}>No RSVPs yet.</td></tr> : null}
           </tbody>
         </table>
       ) : null}
