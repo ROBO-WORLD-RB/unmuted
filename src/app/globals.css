@@ -1,26 +1,185 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ───────────── Design tokens ───────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-void: #04050a;
+  --color-midnight: #080b1c;
+  --color-charcoal: #12141f;
+  --color-ink: #1b1e2e;
+  --color-electric: #2f6bff;
+  --color-electric-glow: #5b8cff;
+  --color-violet: #7a3cff;
+  --color-violet-deep: #4b1fb8;
+  --color-soft: #f2f4ff;
+  --color-mute: #9aa1c2;
+  --color-line: rgb(242 244 255 / 0.12);
+
+  --font-display: var(--font-bebas), "Bebas Neue", Impact, sans-serif;
+  --font-heading: var(--font-space), "Space Grotesk", system-ui, sans-serif;
+  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+
+  --breakpoint-xs: 26rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #04050a;
+  --foreground: #f2f4ff;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --section-y: clamp(5rem, 12vw, 10rem);
+  --header-h: 4.5rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--background);
+  color-scheme: dark;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-electric);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-electric-glow);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ───────────── Type scale ───────────── */
+.display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(4.25rem, 17vw, 15rem);
+  line-height: 0.86;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 11vw, 9rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.display-md {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-electric-glow);
+}
+.lede {
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.65;
+  color: rgb(242 244 255 / 0.78);
+}
+
+/* Selective gradient: reserved for emphasis, never for whole surfaces */
+.text-glow {
+  background: linear-gradient(100deg, var(--color-electric-glow) 0%, #a98bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.stroke-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(242 244 255 / 0.75);
+}
+
+/* ───────────── Layout helpers ───────────── */
+.container-x {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section-y {
+  padding-block: var(--section-y);
+}
+
+/* Film grain overlay texture (CSS-only, no asset required) */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+/* ───────────── Motion helpers ───────────── */
+/* Elements animated in by JS start hidden only when JS is running and motion is allowed.
+   `html.motion` is set by <MotionRoot/>; without it everything is visible. */
+html.motion [data-reveal] {
+  opacity: 0;
+}
+html.motion [data-reveal="mask"] {
+  opacity: 1;
+  clip-path: inset(0 0 100% 0);
+}
+
+@keyframes eq-bar {
+  0%, 100% { transform: scaleY(0.2); }
+  50% { transform: scaleY(1); }
+}
+@keyframes ring-pulse {
+  0% { transform: scale(0.6); opacity: 0.7; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -14px, 0); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes beam-sway {
+  0%, 100% { transform: rotate(var(--beam-from, -8deg)); }
+  50% { transform: rotate(var(--beam-to, 8deg)); }
+}
+@keyframes wave-shift {
+  to { transform: translateX(-50%); }
+}
+
+/* SVG pivots (Anime.js editor rule: each shape rotates about its own centre) */
+svg :is(path, line, polyline, polygon, rect, circle, ellipse, text, image, use):not([transform]) {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

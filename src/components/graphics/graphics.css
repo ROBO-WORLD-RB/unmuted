@@ -1,0 +1,25 @@
+.gfx-eq-bar {
+  transform-origin: 50% 100%;
+  animation: eq-bar var(--eq-d, 1.1s) ease-in-out infinite;
+  animation-delay: var(--eq-delay, 0s);
+}
+.gfx-ring {
+  animation: ring-pulse 4.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  animation-delay: var(--ring-delay, 0s);
+}
+.gfx-vinyl { animation: spin-slow 14s linear infinite; }
+.gfx-beam {
+  transform-origin: 50% 0%;
+  animation: beam-sway var(--beam-d, 9s) ease-in-out infinite;
+}
+.gfx-wave-track { animation: wave-shift var(--wave-d, 14s) linear infinite; }
+.gfx-drift { animation: drift 6s ease-in-out infinite; }
+.gfx-particle {
+  animation: gfx-float var(--p-d, 12s) linear infinite;
+  animation-delay: var(--p-delay, 0s);
+}
+@keyframes gfx-float {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: var(--p-o, 0.7); }
+  100% { transform: translate3d(var(--p-x, 20px), -90vh, 0); opacity: 0; }
+}

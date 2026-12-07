@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Public may only CREATE a well-formed RSVP. Only admins may read.
+    match /rsvps/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['fullName', 'phone', 'createdAt'])
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 2 && request.resource.data.fullName.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^\\+?[0-9]{7,15}$')
+        && request.resource.data.createdAt == request.time;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // Other public forms: create-only, bounded size, server timestamp. Only admins read.
+    match /{coll}/{id} {
+      allow create: if coll in ['volunteer_applications', 'artist_applications', 'partnership_applications', 'contact_messages']
+        && request.resource.data.keys().size() <= 12
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.email is string
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+      allow read: if coll in ['volunteer_applications', 'artist_applications', 'partnership_applications', 'contact_messages'] && isAdmin();
+    }
+
+    // /admins/{uid} documents are created by hand in the console; nobody can write them from the app.
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}

@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Unmuted Experience
 
-## Getting Started
+Official website for The Unmuted Experience, a Christ-centred urban gospel movement presented by Jeffrey De Rapper.
+First edition: 23 December 2026, Gospel Light International Church, Fruitful Youth Auditorium, Nungua.
 
-First, run the development server:
+Stack: Next.js 16 (App Router) · TypeScript · Tailwind v4 · Anime.js 5 · Supabase (Postgres, Auth, Storage) · Vercel.
+
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env.local   # fill in Supabase values (optional for a frontend-only preview)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without Supabase the site renders from confirmed-only defaults (`src/lib/defaults.ts`), forms return an honest
+"not connected" error, and `/admin` redirects to login with a not-configured notice.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Documentation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `docs/SETUP.md` – Supabase project, migrations, seed, storage, first admin, Vercel env vars, outstanding configuration.
+- `docs/ADMIN_SETUP.md` – what each admin section does.
+- `public/images/IMAGE_ASSET_GUIDE.md` – every image, filename, size and where it appears. Missing images fall back to gradients.
+- `MASTER_BUILD_DIRECTIVE.md` – the original brief.
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app/(site)` public pages · `src/app/admin` protected dashboard · `src/app/api/admin` CSV export
+- `src/lib/data.ts` public read layer (Supabase with defaults fallback) · `src/lib/actions` form server actions
+- `src/lib/auth/admin.ts` `requireAdmin()` gate, called in every admin page/action/route; RLS `is_admin()` enforces it again
+- `src/lib/motion` motion tokens and reusable Anime.js reveals · `src/components/graphics` music SVG/CSS graphics
+- `supabase/migrations`, `supabase/seed.sql` schema, RLS and storage policies
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Public form inserts use the service-role key server-side only (`SUPABASE_SERVICE_ROLE_KEY`, never `NEXT_PUBLIC_`).
+- Admin edits show on public pages within about 60 seconds (page revalidation) or sooner where the admin action revalidates.
+- The in-memory form rate limit is best-effort per server instance; add BotID or a shared store for stronger protection.
+- Privacy and Terms are drafts and must be reviewed by the organisation before launch.
+- Animation code follows the Anime.js editor conventions (literal ids). The editor itself is a dev dependency and is not wired into the app yet; see AGENTS.md.
