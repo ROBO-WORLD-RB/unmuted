@@ -23,16 +23,24 @@ const WINDOW_MS = 10 * 60 * 1000;
 const MAX_HITS = 5;
 const KEY = "unmuted-form-hits";
 
-function rateLimited(): boolean {
+function recentHits(): number[] {
   try {
     const now = Date.now();
-    const recent = (JSON.parse(localStorage.getItem(KEY) ?? "[]") as number[]).filter((t) => now - t < WINDOW_MS);
-    if (recent.length >= MAX_HITS) return true;
-    localStorage.setItem(KEY, JSON.stringify([...recent, now]));
+    return (JSON.parse(localStorage.getItem(KEY) ?? "[]") as number[]).filter((t) => now - t < WINDOW_MS);
   } catch {
-    /* storage blocked: allow */
+    return [];
   }
-  return false;
+}
+
+const rateLimited = () => recentHits().length >= MAX_HITS;
+
+/** Only successful submissions count, so failed attempts never lock a visitor out. */
+function recordHit() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify([...recentHits(), Date.now()]));
+  } catch {
+    /* storage blocked: ignore */
+  }
 }
 
 async function handle<S extends z.ZodType>(
@@ -61,6 +69,7 @@ async function handle<S extends z.ZodType>(
   if (!app) return NOT_CONNECTED;
   try {
     await addDoc(collection(getFirestore(app), collectionName), { ...toDoc(result.data), createdAt: serverTimestamp() });
+    recordHit();
     return { status: "success", message: successMessage };
   } catch {
     return GENERIC_ERROR;
