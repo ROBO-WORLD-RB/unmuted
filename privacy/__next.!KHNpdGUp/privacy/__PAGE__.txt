@@ -1,0 +1,48 @@
+3:"$Sreact.fragment"
+4:"/unmuted/_next/static/chunks/12zzghlqdi8c5.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/unmuted/_next/static/chunks/096538cmnx_uw.js"
+c:"/unmuted/_next/static/chunks/1vi0re0uf8vo4.js"
+d:"/unmuted/_next/static/chunks/0acf2lsitp-wb.js"
+e:"/unmuted/_next/static/chunks/2e6q4g78fh0v1.js"
+f:"/unmuted/_next/static/chunks/3r4pgy3r4a5ih.js"
+10:"/unmuted/_next/static/chunks/0bt_eotdxgdgi.js"
+11:"/unmuted/_next/static/chunks/1oq3gdvto_0gf.js"
+12:I[74436,["$b","$c","$d","$e","$f","$10","$11"],"default"]
+23:"ViewportBoundary"
+24:I[97367,["$4"],"$23"]
+25:"MetadataBoundary"
+26:I[97367,["$4"],"$25"]
+27:"$Sreact.suspense"
+28:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","header",null,{"className":"grain relative isolate overflow-hidden bg-midnight pt-[calc(var(--header-h)+4rem)]","children":[["$","div",null,{"className":"pointer-events-none absolute inset-x-0 top-0 overflow-hidden pointer-events-none absolute inset-x-0 top-0 -z-10 h-full opacity-60","aria-hidden":"true","children":[["$","div","0",{"className":"gfx-beam absolute top-[-4%] h-[120%] w-[34%] min-w-48 -translate-x-1/2 blur-[2px]","style":{"left":"16.666666666666664%","--beam-from":"-9deg","--beam-to":"9deg","--beam-d":"8s","background":"linear-gradient(180deg, rgb(47 107 255 / .55), transparent 78%)","clipPath":"polygon(46% 0, 54% 0, 100% 100%, 0 100%)","opacity":0.55}}],["$","div","1",{"className":"gfx-beam absolute top-[-4%] h-[120%] w-[34%] min-w-48 -translate-x-1/2 blur-[2px]","style":{"left":"50%","--beam-from":"9deg","--beam-to":"-9deg","--beam-d":"10.3s","background":"linear-gradient(180deg, rgb(122 60 255 / .5), transparent 78%)","clipPath":"polygon(46% 0, 54% 0, 100% 100%, 0 100%)","opacity":0.55}}],["$","div","2",{"className":"gfx-beam absolute top-[-4%] h-[120%] w-[34%] min-w-48 -translate-x-1/2 blur-[2px]","style":{"left":"83.33333333333334%","--beam-from":"-9deg","--beam-to":"9deg","--beam-d":"12.6s","background":"linear-gradient(180deg, rgb(91 140 255 / .4), transparent 78%)","clipPath":"polygon(46% 0, 54% 0, 100% 100%, 0 100%)","opacity":0.55}}]]}],["$","div",null,{"className":"container-x grid items-end gap-10 pb-16 lg:grid-cols-[1fr_auto] lg:pb-24","children":[["$","$L12",null,{"children":[["$","p",null,{"className":"eyebrow mb-5","children":"Legal"}],["$","h1",null,{"className":"display-lg max-w-5xl","children":"Privacy policy"}],null]}],null]}],["$","div",null,{"className":"relative overflow-hidden absolute inset-x-0 bottom-0 h-10 w-full text-electric/60","aria-hidden":"true","children":["$","svg",null,{"className":"gfx-wave-track absolute left-0 top-0 h-full w-[200%]","viewBox":"0 0 1920 60","preserveAspectRatio":"none","style":{"--wave-d":"14s"},"children":[["$","path",null,{"d":"M0 30 C 40 0, 80 60, 120 30 S 200 0, 240 30 S 320 60, 360 30 S 440 0, 480 30  C 520 0, 560 60, 600 30 S 680 0, 720 30 S 800 60, 840 30 S 920 0, 960 30  C 1000 0, 1040 60, 1080 30 S 1160 0, 1200 30 S 1280 60, 1320 30 S 1400 0, 1440 30  C 1480 0, 1520 60, 1560 30 S 1640 0, 1680 30 S 1760 60, 1800 30 S 1880 0, 1920 30","fill":"none","stroke":"#5b8cff","strokeWidth":"1.5","strokeOpacity":"0.8","vectorEffect":"non-scaling-stroke"}],["$","path",null,{"d":"M0 30 C 40 0, 80 60, 120 30 S 200 0, 240 30 S 320 60, 360 30 S 440 0, 480 30  C 520 0, 560 60, 600 30 S 680 0, 720 30 S 800 60, 840 30 S 920 0, 960 30  C 1000 0, 1040 60, 1080 30 S 1160 0, 1200 30 S 1280 60, 1320 30 S 1400 0, 1440 30  C 1480 0, 1520 60, 1560 30 S 1640 0, 1680 30 S 1760 60, 1800 30 S 1880 0, 1920 30","fill":"none","stroke":"#5b8cff","strokeWidth":"1","strokeOpacity":"0.3","vectorEffect":"non-scaling-stroke","transform":"translate(0 6)"}]]}]}]]}],["$","div",null,{"className":"container-x section-y","children":["$","article",null,{"className":"mx-auto max-w-3xl [&_h2]:mb-3 [&_h2]:mt-12 [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:font-semibold [&_li]:ml-5 [&_li]:list-disc [&_li]:text-soft/80 [&_li]:leading-relaxed [&_p]:mb-4 [&_p]:leading-relaxed [&_p]:text-soft/80 [&_ul]:mb-4 [&_ul]:space-y-2","children":[["$","p",null,{"role":"note","className":"mb-10 rounded-2xl border border-electric/40 bg-electric/10 p-5 text-sm leading-relaxed text-soft","children":[["$","strong",null,{"className":"font-heading uppercase tracking-widest","children":"Draft."}]," This text is a plain-language draft. The organisers must review and confirm it before launch."]}],["$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f"]]}]}]],["$L20"],"$L21"]}],"p":"$@22","v":null,"s":"$9"}}]]
+2:[["children",{"s":"privacy","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(site)","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L24",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#04050a"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L26",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$27",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Privacy Policy | The Unmuted Experience"}],["$","meta","1",{"name":"description","content":"How The Unmuted Experience collects, uses and protects personal information."}],["$","meta","2",{"name":"application-name","content":"The Unmuted Experience"}],["$","link","3",{"rel":"canonical","href":"https://robo-world-rb.github.io/unmuted/privacy/"}],["$","meta","4",{"property":"og:title","content":"Privacy Policy | The Unmuted Experience"}],["$","meta","5",{"property":"og:description","content":"How The Unmuted Experience collects, uses and protects personal information."}],["$","meta","6",{"property":"og:url","content":"https://robo-world-rb.github.io/unmuted/privacy/"}],["$","meta","7",{"property":"og:site_name","content":"The Unmuted Experience"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","10",{"name":"twitter:title","content":"Privacy Policy | The Unmuted Experience"}],["$","meta","11",{"name":"twitter:description","content":"How The Unmuted Experience collects, uses and protects personal information."}],["$","link","12",{"rel":"icon","href":"/unmuted/icon.svg?icon.27ekuvgikpa22.svg","sizes":"any","type":"image/svg+xml"}],["$","$L28","13",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@29","v":null,"s":"$9"}},"u":"$@2a","b":"SVGYjHERnL-HXRm5Hc3kS"}
+2b:I[97367,["$4"],"OutletBoundary"]
+13:["$","h2",null,{"children":"What we collect"}]
+14:["$","p",null,{"children":"We collect only what is needed to respond to you. Depending on the form you use, this may include:"}]
+15:["$","ul",null,{"children":[["$","li",null,{"children":"your name and email address;"}],["$","li",null,{"children":"your phone number, where a form asks for it;"}],["$","li",null,{"children":"details you choose to give in a registration, application or message, such as your skills, ministry, links to your music, or the content of your enquiry;"}],["$","li",null,{"children":"a record that you gave consent when submitting."}]]}]
+16:["$","h2",null,{"children":"How we use it"}]
+17:["$","p",null,{"children":"We use your information to manage event registration or interest, review volunteer, artist and partnership applications, and reply to your messages. We do not sell your personal information."}]
+18:["$","h2",null,{"children":"Where it is stored"}]
+19:["$","p",null,{"children":"Submissions are stored in a database hosted by Supabase. Access is limited to authorised members of the organising team."}]
+1a:["$","h2",null,{"children":"How long we keep it"}]
+1b:["$","p",null,{"children":"We keep information only as long as needed for the purpose it was given, for example while an event is organised or an application is considered, and then delete or archive it."}]
+1c:["$","h2",null,{"children":"Your choices"}]
+1d:["$","p",null,{"children":["You may ask to see, correct or delete the information you submitted. Use the ",["$","a",null,{"className":"text-electric-glow underline","href":"/contact","children":"contact page"}]," to make a request."]}]
+1e:["$","h2",null,{"children":"Changes"}]
+1f:["$","p",null,{"children":"We may update this policy as the movement grows. The latest version will always be on this page."}]
+20:["$","script","script-0",{"src":"/unmuted/_next/static/chunks/1oq3gdvto_0gf.js","async":true}]
+21:["$","$L2b",null,{"children":["$","$27",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]
+2a:true
+9:300
+2c:null
+9:C
+7:"$undefined"
+29:"$undefined"
+22:"$undefined"

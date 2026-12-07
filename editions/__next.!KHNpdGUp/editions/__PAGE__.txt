@@ -1,0 +1,40 @@
+3:"$Sreact.fragment"
+4:"/unmuted/_next/static/chunks/12zzghlqdi8c5.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/unmuted/_next/static/chunks/096538cmnx_uw.js"
+c:"/unmuted/_next/static/chunks/1vi0re0uf8vo4.js"
+d:"/unmuted/_next/static/chunks/0acf2lsitp-wb.js"
+e:"/unmuted/_next/static/chunks/2e6q4g78fh0v1.js"
+f:"/unmuted/_next/static/chunks/3r4pgy3r4a5ih.js"
+10:"/unmuted/_next/static/chunks/0bt_eotdxgdgi.js"
+11:"/unmuted/_next/static/chunks/1oq3gdvto_0gf.js"
+12:I[74436,["$b","$c","$d","$e","$f","$10","$11"],"default"]
+19:"ViewportBoundary"
+1a:I[97367,["$4"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$4"],"$1b"]
+1d:"$Sreact.suspense"
+1e:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","header",null,{"className":"grain relative isolate overflow-hidden bg-midnight pt-[calc(var(--header-h)+4rem)]","children":[["$","div",null,{"className":"pointer-events-none absolute inset-x-0 top-0 overflow-hidden pointer-events-none absolute inset-x-0 top-0 -z-10 h-full opacity-60","aria-hidden":"true","children":[["$","div","0",{"className":"gfx-beam absolute top-[-4%] h-[120%] w-[34%] min-w-48 -translate-x-1/2 blur-[2px]","style":{"left":"16.666666666666664%","--beam-from":"-9deg","--beam-to":"9deg","--beam-d":"8s","background":"linear-gradient(180deg, rgb(47 107 255 / .55), transparent 78%)","clipPath":"polygon(46% 0, 54% 0, 100% 100%, 0 100%)","opacity":0.55}}],["$","div","1",{"className":"gfx-beam absolute top-[-4%] h-[120%] w-[34%] min-w-48 -translate-x-1/2 blur-[2px]","style":{"left":"50%","--beam-from":"9deg","--beam-to":"-9deg","--beam-d":"10.3s","background":"linear-gradient(180deg, rgb(122 60 255 / .5), transparent 78%)","clipPath":"polygon(46% 0, 54% 0, 100% 100%, 0 100%)","opacity":0.55}}],["$","div","2",{"className":"gfx-beam absolute top-[-4%] h-[120%] w-[34%] min-w-48 -translate-x-1/2 blur-[2px]","style":{"left":"83.33333333333334%","--beam-from":"-9deg","--beam-to":"9deg","--beam-d":"12.6s","background":"linear-gradient(180deg, rgb(91 140 255 / .4), transparent 78%)","clipPath":"polygon(46% 0, 54% 0, 100% 100%, 0 100%)","opacity":0.55}}]]}],["$","div",null,{"className":"container-x grid items-end gap-10 pb-16 lg:grid-cols-[1fr_auto] lg:pb-24","children":[["$","$L12",null,{"children":[["$","p",null,{"className":"eyebrow mb-5","children":"Archive"}],["$","h1",null,{"className":"display-lg max-w-5xl","children":["Every edition,",["$","br",null,{}],"one movement"]}],["$","div",null,{"className":"lede mt-6 max-w-2xl","children":"The Unmuted Experience is an annual gathering. Each edition is recorded here."}]]}],null]}],["$","div",null,{"className":"relative overflow-hidden absolute inset-x-0 bottom-0 h-10 w-full text-electric/60","aria-hidden":"true","children":["$","svg",null,{"className":"gfx-wave-track absolute left-0 top-0 h-full w-[200%]","viewBox":"0 0 1920 60","preserveAspectRatio":"none","style":{"--wave-d":"14s"},"children":[["$","path",null,{"d":"M0 30 C 40 0, 80 60, 120 30 S 200 0, 240 30 S 320 60, 360 30 S 440 0, 480 30  C 520 0, 560 60, 600 30 S 680 0, 720 30 S 800 60, 840 30 S 920 0, 960 30  C 1000 0, 1040 60, 1080 30 S 1160 0, 1200 30 S 1280 60, 1320 30 S 1400 0, 1440 30  C 1480 0, 1520 60, 1560 30 S 1640 0, 1680 30 S 1760 60, 1800 30 S 1880 0, 1920 30","fill":"none","stroke":"#5b8cff","strokeWidth":"1.5","strokeOpacity":"0.8","vectorEffect":"non-scaling-stroke"}],["$","path",null,{"d":"M0 30 C 40 0, 80 60, 120 30 S 200 0, 240 30 S 320 60, 360 30 S 440 0, 480 30  C 520 0, 560 60, 600 30 S 680 0, 720 30 S 800 60, 840 30 S 920 0, 960 30  C 1000 0, 1040 60, 1080 30 S 1160 0, 1200 30 S 1280 60, 1320 30 S 1400 0, 1440 30  C 1480 0, 1520 60, 1560 30 S 1640 0, 1680 30 S 1760 60, 1800 30 S 1880 0, 1920 30","fill":"none","stroke":"#5b8cff","strokeWidth":"1","strokeOpacity":"0.3","vectorEffect":"non-scaling-stroke","transform":"translate(0 6)"}]]}]}]]}],["$","section",null,{"className":"container-x section-y","aria-label":"Editions","children":[["$","$L12",null,{"as":"ul","items":"li","className":"border-b border-line","children":[["$","li","fallback-2026",{"className":"group relative border-t border-line py-8 sm:grid sm:grid-cols-[8rem_1fr_auto] sm:items-baseline sm:gap-8","children":[["$","span",null,{"className":"display-md text-electric-glow","children":2026}],["$","div",null,{"className":"mt-3 sm:mt-0","children":[["$","h2",null,{"className":"font-heading text-2xl font-semibold","children":"The Unmuted Experience 2026"}],["$","p",null,{"className":"mt-2 text-mute","children":"The beginning of something greater."}],"$L13"]}],"$L14"]}]]}],"$L15"]}]],["$L16"],"$L17"]}],"p":"$@18","v":null,"s":"$9"}}]]
+2:[["children",{"s":"editions","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(site)","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#04050a"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Editions | The Unmuted Experience"}],["$","meta","1",{"name":"description","content":"The archive of every edition of The Unmuted Experience, from the inaugural 2026 gathering onward."}],["$","meta","2",{"name":"application-name","content":"The Unmuted Experience"}],["$","link","3",{"rel":"canonical","href":"https://robo-world-rb.github.io/unmuted/editions/"}],["$","meta","4",{"property":"og:title","content":"Editions | The Unmuted Experience"}],["$","meta","5",{"property":"og:description","content":"The archive of every edition of The Unmuted Experience, from the inaugural 2026 gathering onward."}],["$","meta","6",{"property":"og:url","content":"https://robo-world-rb.github.io/unmuted/editions/"}],["$","meta","7",{"property":"og:site_name","content":"The Unmuted Experience"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","10",{"name":"twitter:title","content":"Editions | The Unmuted Experience"}],["$","meta","11",{"name":"twitter:description","content":"The archive of every edition of The Unmuted Experience, from the inaugural 2026 gathering onward."}],["$","link","12",{"rel":"icon","href":"/unmuted/icon.svg?icon.27ekuvgikpa22.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1e","13",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$9"}},"u":"$@20","b":"SVGYjHERnL-HXRm5Hc3kS"}
+21:I[22016,["$b","$c","$d","$e","$f","$10","$11"],""]
+22:I[5014,["$b","$c","$d","$e","$f","$10","$11"],"default"]
+23:I[97367,["$4"],"OutletBoundary"]
+13:["$","p",null,{"className":"mt-3 text-sm text-soft/70","children":["23 December 2026"," · ","Gospel Light International Church, Fruitful Youth Auditorium"]}]
+14:["$","$L21",null,{"href":"/editions/2026","className":"mt-5 inline-flex items-center gap-2 font-heading text-sm font-semibold uppercase tracking-[0.16em] text-soft after:absolute after:inset-0 hover:text-electric-glow sm:mt-0","children":["View edition"," ",["$","$L22",null,{"icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"size":16,"aria-hidden":"true"}]]}]
+15:["$","p",null,{"className":"mt-10 text-mute","children":"More editions will be added as the movement grows."}]
+16:["$","script","script-0",{"src":"/unmuted/_next/static/chunks/1oq3gdvto_0gf.js","async":true}]
+17:["$","$L23",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@24"}]}]
+20:true
+9:300
+24:null
+9:C
+7:"$undefined"
+1f:"$undefined"
+18:"$undefined"

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 80" role="img" aria-label="The Unmuted Experience">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs>
+  <rect x="26" y="8" width="16" height="30" rx="8" fill="url(#g)"/>
+  <path d="M18 30a16 16 0 0 0 32 0M34 46v10M26 56h16" fill="none" stroke="#0b0e22" stroke-width="3" stroke-linecap="round"/>
+  <path d="M6 28v8M11 22v20M57 22v20M62 28v8" stroke="url(#g)" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+  <text x="80" y="46" font-family="'Bebas Neue', Impact, 'Arial Narrow', sans-serif" font-size="46" letter-spacing="3" fill="#0b0e22">UNMUTED</text>
+  <text x="82" y="68" font-family="'Space Grotesk', Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="7.5" fill="url(#g)">EXPERIENCE</text>
+</svg>
