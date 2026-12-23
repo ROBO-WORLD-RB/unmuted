@@ -10,6 +10,8 @@ import { TextArea, TextInput, useServerForm } from "./ui";
 
 const DONE_KEY = "unmuted-rsvp-done";
 const SKIP_KEY = "unmuted-rsvp-skipped";
+/** Deep link used by the printed QR code (/#rsvp): always opens the form, even after an earlier RSVP or skip. */
+const DEEP_LINK = "#rsvp";
 const QUIET_PATHS = ["/privacy", "/terms"];
 
 /** Welcome pop-up: flyer + name/phone RSVP. Shown once per visitor; a skip lasts for the browser session. */
@@ -20,6 +22,18 @@ export default function RsvpModal({ flyer, title }: { flyer: string | null; titl
   const { state, pending, formRef, onSubmit } = form;
   const done = state.status === "success";
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash === DEEP_LINK) setOpen(true);
+    };
+    const t = setTimeout(openFromHash, 0);
+    window.addEventListener("hashchange", openFromHash);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("hashchange", openFromHash);
+    };
+  }, []);
 
   useEffect(() => {
     if (QUIET_PATHS.includes(pathname)) return;
@@ -54,6 +68,10 @@ export default function RsvpModal({ flyer, title }: { flyer: string | null; titl
       try {
         sessionStorage.setItem(SKIP_KEY, "1");
       } catch {}
+    }
+    // Drop the hash so a reload doesn't reopen the form and a repeat scan does.
+    if (window.location.hash === DEEP_LINK) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
     }
     ref.current?.close();
     setOpen(false);
